@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Code Review Assistant — Instant Code Quality Analysis</title>
+  <meta name="description" content="Paste any code and get instant AI-powered review suggestions covering bug detection, best practices, refactoring, and documentation — for JavaScript, Python, Java, and C++." />
+  <meta property="og:title" content="AI Code Review Assistant" />
+  <meta property="og:description" content="Instant code quality analysis: bug detection, best practices, refactoring & documentation." />
+  <meta name="theme-color" content="#7C3AED" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- Background Orbs -->
+<div class="bg-orbs" aria-hidden="true">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
+
+<!-- ─── Header ──────────────────────────────────────────────────────────── -->
+<header class="app-header" role="banner">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-icon" aria-hidden="true">🤖</div>
+      <div class="brand-text">
+        <h1>AI Code Review Assistant</h1>
+        <p>Powered by Heuristic Analysis Engine</p>
+      </div>
+    </div>
+    <div class="header-badges">
+      <div class="badge-chip"><span class="dot"></span> Live Analysis</div>
+      <div class="badge-chip">JS · Python · Java · C++</div>
+      <div class="badge-chip">4 Review Categories</div>
+    </div>
+  </div>
+</header>
+
+<!-- ─── Hero ─────────────────────────────────────────────────────────────── -->
+<section class="hero" aria-label="Introduction">
+  <div class="hero-eyebrow">✨ Intelligent Code Review</div>
+  <h2>Review Code.<br /><span class="highlight">Elevate Quality.</span></h2>
+  <p class="hero-sub">
+    Instantly detect bugs, enforce best practices, discover refactoring opportunities, 
+    and improve documentation — all in your browser.
+  </p>
+  <div class="hero-stats" role="list">
+    <div class="stat" role="listitem">
+      <div class="stat-value">40+</div>
+      <div class="stat-label">Analysis Rules</div>
+    </div>
+    <div class="stat" role="listitem">
+      <div class="stat-value">4</div>
+      <div class="stat-label">Languages</div>
+    </div>
+    <div class="stat" role="listitem">
+      <div class="stat-value">4</div>
+      <div class="stat-label">Review Categories</div>
+    </div>
+    <div class="stat" role="listitem">
+      <div class="stat-value">&lt;2s</div>
+      <div class="stat-label">Analysis Time</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Main App ──────────────────────────────────────────────────────────── -->
+<main class="app-main" role="main">
+
+  <!-- Feature chips -->
+  <div class="features-row" aria-label="Feature overview">
+    <div class="feature-chip">
+      <div class="feature-icon">🐛</div>
+      <div class="feature-name">Bug Detection</div>
+      <div class="feature-desc">Null dereferences, loose equality, missing error handling, memory leaks</div>
+    </div>
+    <div class="feature-chip">
+      <div class="feature-icon">✅</div>
+      <div class="feature-name">Best Practices</div>
+      <div class="feature-desc">Magic numbers, deep nesting, hardcoded secrets, TODO/FIXME tracking</div>
+    </div>
+    <div class="feature-chip">
+      <div class="feature-icon">♻️</div>
+      <div class="feature-name">Refactoring</div>
+      <div class="feature-desc">Long functions, duplicate code, complex conditionals, parameter lists</div>
+    </div>
+    <div class="feature-chip">
+      <div class="feature-icon">📝</div>
+      <div class="feature-name">Documentation</div>
+      <div class="feature-desc">Missing JSDoc, docstrings, Javadoc, and Doxygen comments</div>
+    </div>
+  </div>
+
+  <!-- ─── Code Editor Panel ──────────────────────────────────────────────── -->
+  <section class="editor-panel" aria-label="Code editor">
+    <div class="editor-toolbar">
+      <div class="editor-left">
+        <div class="window-dots" aria-hidden="true">
+          <div class="dot-red"></div>
+          <div class="dot-yellow"></div>
+          <div class="dot-green"></div>
+        </div>
+        <span class="editor-label">code_review.js</span>
+      </div>
+      <div class="editor-controls">
+        <label for="lang-select" class="sr-only">Select Language</label>
+        <select class="lang-select" id="lang-select" title="Select programming language">
+          <option value="javascript">JavaScript</option>
+          <option value="python">Python</option>
+          <option value="java">Java</option>
+          <option value="cpp">C++</option>
+        </select>
+        <button class="btn btn-ghost" id="sample-btn" title="Load sample code">
+          <span class="btn-icon">📋</span> Sample
+        </button>
+        <button class="btn btn-ghost" id="clear-btn" title="Clear editor">
+          <span class="btn-icon">🗑️</span> Clear
+        </button>
+      </div>
+    </div>
+
+    <div class="editor-wrapper" role="group" aria-label="Code input area">
+      <div class="line-counter" id="line-counter" aria-hidden="true"></div>
+      <textarea
+        id="code-input"
+        spellcheck="false"
+        autocomplete="off"
+        autocorrect="off"
+        autocapitalize="off"
+        placeholder="Paste your code here to begin the review…&#10;&#10;(or click 'Sample' to load example code)"
+        aria-label="Code input"
+        aria-describedby="editor-hint"
+      ></textarea>
+    </div>
+
+    <div class="editor-footer">
+      <div class="editor-stats">
+        <span class="stat-item" id="line-count">0 lines</span>
+        <span class="stat-item" id="char-count">0 chars</span>
+      </div>
+      <div class="editor-actions">
+        <button class="btn btn-primary" id="review-btn" aria-label="Analyze code and show review">
+          <span class="btn-icon">🔍</span> Review Code
+        </button>
+      </div>
+    </div>
+    <span id="editor-hint" class="sr-only">Enter your code and click Review Code to analyze it.</span>
+  </section>
+
+  <!-- ─── Results Panel ──────────────────────────────────────────────────── -->
+  <section class="results-panel" id="results-panel" aria-label="Review results" aria-live="polite">
+
+    <!-- Score Card -->
+    <div class="panel" aria-label="Code health score">
+      <div class="score-grid">
+        <div class="score-gauge-wrapper" role="img" aria-label="Code health score gauge">
+          <canvas id="score-canvas" width="160" height="160"></canvas>
+          <div class="score-center">
+            <span id="score-value" aria-live="polite">0</span>
+            <span class="score-slash">/100</span>
+            <span id="score-label">—</span>
+          </div>
+        </div>
+        <div class="score-details">
+          <div class="score-title">Code Health Score</div>
+          <div class="score-desc">Based on detected issues across all four review categories. Higher is better — aim for 85+.</div>
+          <div class="category-scores">
+            <div class="cat-score" id="cat-bugs" role="button" tabindex="0" onclick="switchTabGlobal('bugs')" aria-label="Bugs category">
+              <span class="cat-icon">🐛</span>
+              <span class="cat-name">Bugs</span>
+              <span class="cat-badge" id="bug-count">0</span>
+            </div>
+            <div class="cat-score" id="cat-bp" role="button" tabindex="0" onclick="switchTabGlobal('best-practices')" aria-label="Best practices category">
+              <span class="cat-icon">✅</span>
+              <span class="cat-name">Best Practices</span>
+              <span class="cat-badge" id="bp-count">0</span>
+            </div>
+            <div class="cat-score" id="cat-ref" role="button" tabindex="0" onclick="switchTabGlobal('refactoring')" aria-label="Refactoring category">
+              <span class="cat-icon">♻️</span>
+              <span class="cat-name">Refactoring</span>
+              <span class="cat-badge" id="ref-count">0</span>
+            </div>
+            <div class="cat-score" id="cat-doc" role="button" tabindex="0" onclick="switchTabGlobal('documentation')" aria-label="Documentation category">
+              <span class="cat-icon">📝</span>
+              <span class="cat-name">Docs</span>
+              <span class="cat-badge" id="doc-count">0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Issue Details Panel -->
+    <div class="panel" aria-label="Issue details">
+      <div class="results-header">
+        <div class="results-title">
+          <span>📋</span> Issues Found
+        </div>
+        <div class="results-total">
+          <span>Total:</span>
+          <span class="total-badge" id="total-issues">0</span>
+        </div>
+        <div class="results-actions">
+          <button class="btn btn-ghost" id="copy-btn" title="Copy report to clipboard">
+            <span class="btn-icon">📋</span> Copy
+          </button>
+          <button class="btn btn-ghost" id="export-btn" title="Download Markdown report">
+            <span class="btn-icon">⬇️</span> Export
+          </button>
+        </div>
+      </div>
+
+      <!-- Tab Bar -->
+      <nav class="tabs-bar" role="tablist" aria-label="Review categories">
+        <button class="tab-btn active" data-tab="bugs" role="tab" aria-selected="true" aria-controls="bugs-content" id="tab-bugs">
+          <span class="tab-icon">🐛</span> Bugs
+          <span class="tab-count" id="bug-count-tab" aria-label="bug issues">0</span>
+        </button>
+        <button class="tab-btn" data-tab="best-practices" role="tab" aria-selected="false" aria-controls="bp-content" id="tab-bp">
+          <span class="tab-icon">✅</span> Best Practices
+          <span class="tab-count" id="bp-count-tab" aria-label="best practice issues">0</span>
+        </button>
+        <button class="tab-btn" data-tab="refactoring" role="tab" aria-selected="false" aria-controls="ref-content" id="tab-ref">
+          <span class="tab-icon">♻️</span> Refactoring
+          <span class="tab-count" id="ref-count-tab" aria-label="refactoring issues">0</span>
+        </button>
+        <button class="tab-btn" data-tab="documentation" role="tab" aria-selected="false" aria-controls="doc-content" id="tab-doc">
+          <span class="tab-icon">📝</span> Documentation
+          <span class="tab-count" id="doc-count-tab" aria-label="documentation issues">0</span>
+        </button>
+      </nav>
+
+      <!-- Tab Contents -->
+      <div class="tab-content active" data-tab="bugs" id="bugs-content" role="tabpanel" aria-labelledby="tab-bugs">
+        <div class="issues-container" id="bugs-list"></div>
+      </div>
+      <div class="tab-content" data-tab="best-practices" id="bp-content" role="tabpanel" aria-labelledby="tab-bp">
+        <div class="issues-container" id="bp-list"></div>
+      </div>
+      <div class="tab-content" data-tab="refactoring" id="ref-content" role="tabpanel" aria-labelledby="tab-ref">
+        <div class="issues-container" id="ref-list"></div>
+      </div>
+      <div class="tab-content" data-tab="documentation" id="doc-content" role="tabpanel" aria-labelledby="tab-doc">
+        <div class="issues-container" id="doc-list"></div>
+      </div>
+    </div>
+
+  </section>
+</main>
+
+<!-- ─── Loading Overlay ───────────────────────────────────────────────────── -->
+<div class="loading-overlay" id="loading-overlay" role="status" aria-label="Analyzing code, please wait">
+  <div class="loading-spinner"></div>
+  <div class="loading-text">Analyzing Your Code…</div>
+  <div class="loading-steps" aria-hidden="true">
+    <div class="loading-step"><span class="step-dot"></span>Scanning for bugs & vulnerabilities</div>
+    <div class="loading-step"><span class="step-dot"></span>Checking best practices</div>
+    <div class="loading-step"><span class="step-dot"></span>Finding refactoring opportunities</div>
+    <div class="loading-step"><span class="step-dot"></span>Reviewing documentation coverage</div>
+  </div>
+</div>
+
+<!-- Screen reader only utility -->
+<style>.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}</style>
+
+<!-- Global tab switcher for score card buttons -->
+<script>
+  function switchTabGlobal(tabId) {
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.tab === tabId);
+      btn.setAttribute('aria-selected', btn.dataset.tab === tabId);
+    });
+    document.querySelectorAll('.tab-content').forEach(tc => {
+      tc.classList.toggle('active', tc.dataset.tab === tabId);
+    });
+  }
+</script>
+
+<!-- Sync secondary tab count badges -->
+<script>
+  // Mirror the count badges into tab bar
+  const mirror = () => {
+    const pairs = [
+      ['bug-count', 'bug-count-tab'],
+      ['bp-count',  'bp-count-tab'],
+      ['ref-count', 'ref-count-tab'],
+      ['doc-count', 'doc-count-tab'],
+    ];
+    pairs.forEach(([src, dst]) => {
+      const s = document.getElementById(src);
+      const d = document.getElementById(dst);
+      if (s && d) {
+        const observer = new MutationObserver(() => {
+          d.textContent = s.textContent;
+          const n = parseInt(s.textContent);
+          s.className = 'cat-badge' + (n > 0 ? ' has-issues' : ' clean');
+        });
+        observer.observe(s, { childList: true, characterData: true, subtree: true });
+      }
+    });
+  };
+  document.addEventListener('DOMContentLoaded', mirror);
+</script>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
