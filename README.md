@@ -157,5 +157,5 @@ MIT License — free to use, modify, and distribute.
 ## 👤 Author
 
 **mahamadhu036**  
-GitHub: [@mahamadhu036](https://github.com/mahamadhu036)  
+GitHub: [@mahammedsathyala](https://github.com/mahammedsathyala)  
 Repo: [AI-Code-Review-Assistant](https://github.com/mahamadhu036/AI-Code-Review-Assistant)
